@@ -1,0 +1,131 @@
+/* Button — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-normal);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.ds-button--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ds-button--secondary {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.ds-button--outline {
+  background: transparent;
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.ds-button--tertiary {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text);
+}
+
+.ds-button--primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+.ds-button--primary:active:not(:disabled) { background: var(--color-primary-active); }
+
+.ds-button--l { min-height: calc(var(--spacing) * 10); }
+.ds-button--m { min-height: calc(var(--spacing) * 8); }
+.ds-button--s { min-height: calc(var(--spacing) * 7); }
+
+.ds-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ds-button:disabled,
+.ds-button[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ── Primary — Figma set "Primary Buttons" (238:2153) ───────────────────────
+   Applies to variant="primary" at size l (Figma "Full Width") and s (Figma
+   "Small"). size m and the other three variants keep the sample rules above. */
+.ds-button--primary.ds-button--l,
+.ds-button--primary.ds-button--s {
+  border-width: 0;
+  border-radius: var(--radius-md);
+  line-height: normal;
+  color: var(--color-on-primary);
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.ds-button--primary.ds-button--l {
+  width: 100%;
+  padding: calc(var(--spacing) * 3.5) 0;
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+  background-image: var(--gradient-primary-buttons-5);
+}
+
+.ds-button--primary.ds-button--s {
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  font-family: var(--font-type-body-copy-13pt-semibold);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+  background-image: var(--gradient-primary-buttons-6);
+}
+
+.ds-button--primary.ds-button--l:hover:not(:disabled) { background-image: var(--gradient-primary-buttons-1); }
+.ds-button--primary.ds-button--s:hover:not(:disabled) { background-image: var(--gradient-primary-buttons-2); }
+.ds-button--primary.ds-button--l:active:not(:disabled) { background-image: var(--gradient-primary-buttons-3); }
+.ds-button--primary.ds-button--s:active:not(:disabled) { background-image: var(--gradient-primary-buttons-4); }
+
+.ds-button--primary.ds-button--l:disabled,
+.ds-button--primary.ds-button--s:disabled {
+  background-image: none;
+  background-color: var(--color-surface-disabled);
+  color: var(--color-on-primary);
+}
+
+/* Figma Focus (238:2180 / 238:2183) is two layers: a --border-width-thick ring
+   inside the button edge and a --spacing frame outside it. Spreading that frame
+   around a --radius-md edge yields Figma's --radius-lg outer corner, so no
+   second radius is declared. */
+.ds-button--primary.ds-button--l:focus-visible,
+.ds-button--primary.ds-button--s:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-focus-ring);
+  outline-offset: calc(-1 * var(--border-width-thick));
+  box-shadow: 0 0 0 var(--spacing) var(--color-focus-ring-gap);
+}
+
+/* Loading dots — Figma asset "ellipses", three circles whose box comes from the
+   svg width/height attributes. The wrapper inherits the size's font metrics so
+   its line box equals the label's, which is how Figma keeps the button height
+   unchanged when the label is swapped for the dots. */
+.ds-button__loading {
+  font-size: inherit;
+  line-height: normal;
+}
+
+.ds-button__dots {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ds-button__dot { fill: var(--color-on-primary); }
+.ds-button__dot--inactive { fill: var(--color-loading-dot-inactive); }

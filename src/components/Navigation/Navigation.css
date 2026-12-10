@@ -1,0 +1,232 @@
+/* Navigation — Figma node 239:2831 ("Main Navigation"), 1440×81. */
+/* 시맨틱/레이아웃 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Figma가 잰 값 중 4px 배수가 아닌 것(81, 79, 102, 543, 249, 38, 11, 128, 13.5, 42, 81)은 */
+/* 값을 바꾸지 않도록 --spacing의 정확한 배수로 쓴다. 아이콘 크기는 SVG width/height 속성이 준다. */
+.ds-navigation {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 360);
+  height: calc(var(--spacing) * 20.25);
+  background: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+/* Figma 원본의 drop-shadow(0 4px 2px / 4%)는 계획 Q-06에서 빼기로 했다. */
+/* 그 값을 가진 토큰이 없고, 가까운 값으로 대체하는 것은 금지다. */
+
+.ds-navigation__logo {
+  position: absolute;
+  left: calc(var(--spacing) * 19.75);
+  top: calc(var(--spacing) * 5);
+  display: block;
+  width: calc(var(--spacing) * 25.5);
+  height: calc(var(--spacing) * 8);
+}
+
+.ds-navigation__logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 검색 알약: Figma "Drop down" 27:9260. 안쪽 여백 8/28/8/8, 항목 간격 24, 안쪽 그룹 간격 16. */
+/* 반지름 500px은 --radius-full과 같다: 50px 높이에서 둘 다 완전한 알약으로 clamp된다. */
+.ds-navigation__search {
+  position: absolute;
+  left: calc(var(--spacing) * 135.75);
+  top: calc(var(--spacing) * 4);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 6);
+  margin: 0;
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 2) calc(var(--spacing) * 2)
+    calc(var(--spacing) * 7);
+  background: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  line-height: normal;
+  color: inherit;
+}
+
+.ds-navigation__search-fields {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+}
+
+.ds-navigation__search-location,
+.ds-navigation__search-dates,
+.ds-navigation__search-guests {
+  margin: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.ds-navigation__search-location,
+.ds-navigation__search-dates {
+  font-family: var(--font-type-body-copy-13pt-semibold);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+  color: var(--color-text);
+}
+
+.ds-navigation__search-guests {
+  font-family: var(--font-type-body-copy-13pt-regular);
+  font-size: var(--text-type-body-copy-13pt-regular);
+  font-weight: var(--font-weight-type-body-copy-13pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-13pt-regular);
+  color: var(--color-text-tertiary);
+}
+
+.ds-navigation__search-divider,
+.ds-navigation__search-submit,
+.ds-navigation__menu-bars,
+.ds-navigation__menu-avatar {
+  display: block;
+}
+
+.ds-navigation__divider-icon {
+  display: block;
+}
+
+.ds-navigation__divider-icon line {
+  stroke: var(--color-border-subtle);
+  stroke-width: 1;
+}
+
+.ds-navigation__search-icon {
+  display: block;
+}
+
+.ds-navigation__search-circle {
+  fill: var(--color-action-brand);
+}
+
+.ds-navigation__search-glass,
+.ds-navigation__search-handle {
+  stroke: var(--color-on-primary);
+  stroke-width: 2;
+}
+
+/* 오른쪽 묶음: Figma "Login" 8:194, 249×38 at (1110, 20). 세 항목 사이는 원본에서 24px씩이다. */
+.ds-navigation__actions {
+  position: absolute;
+  left: calc(var(--spacing) * 277.5);
+  top: calc(var(--spacing) * 5);
+  width: calc(var(--spacing) * 62.25);
+  height: calc(var(--spacing) * 9.5);
+}
+
+.ds-navigation__host {
+  position: absolute;
+  left: 0;
+  top: calc(var(--spacing) * 2.75);
+  margin: 0;
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  line-height: normal;
+  white-space: nowrap;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* 지구본 아이콘은 16×16 상자 밖으로 0.75px씩 넘친다(원본 stroke 박스) — overflow를 유지한다. */
+.ds-navigation__language {
+  position: absolute;
+  left: calc(var(--spacing) * 32);
+  top: calc(var(--spacing) * 2.75);
+  display: block;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+}
+
+.ds-navigation__globe-icon {
+  display: block;
+  overflow: visible;
+}
+
+.ds-navigation__globe-icon circle,
+.ds-navigation__globe-icon ellipse,
+.ds-navigation__globe-icon line {
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+}
+
+/* 아바타 알약 81×38, 반지름 29px은 --radius-full과 같은 모양으로 clamp된다. */
+.ds-navigation__menu {
+  position: absolute;
+  left: calc(var(--spacing) * 42);
+  top: 0;
+  box-sizing: border-box;
+  width: calc(var(--spacing) * 20.25);
+  height: calc(var(--spacing) * 9.5);
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+}
+
+/* 햄버거는 14×9.5 캔버스가 8px 상자 안에서 -18.75%로 밀려 top 13.5에 앉는다(원본 그대로). */
+.ds-navigation__menu-bars {
+  position: absolute;
+  left: calc(var(--spacing) * 3);
+  top: calc(var(--spacing) * 3.375);
+}
+
+.ds-navigation__bars-icon {
+  display: block;
+}
+
+.ds-navigation__bars-icon line {
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+}
+
+.ds-navigation__menu-avatar {
+  position: absolute;
+  left: calc(var(--spacing) * 10.5);
+  top: calc(var(--spacing) * 0.5);
+}
+
+.ds-navigation__avatar-icon {
+  display: block;
+}
+
+.ds-navigation__avatar-circle {
+  fill: var(--color-avatar-placeholder);
+}
+
+.ds-navigation__avatar-figure {
+  fill: var(--color-on-avatar);
+}
+
+.ds-navigation__badge {
+  fill: var(--color-notification);
+  stroke: var(--color-surface);
+  stroke-width: 1;
+}
+
+/* Figma 239:2831에는 hover·pressed·focus 표본이 없다(계획 Q-08). 그래서 :hover/:active 규칙은 */
+/* 쓰지 않고, 포커스 링만 Button이 Figma 238:2180/238:2183에서 가져온 값으로 각 컨트롤에 건다. */
+.ds-navigation__logo:focus-visible,
+.ds-navigation__search:focus-visible,
+.ds-navigation__host:focus-visible,
+.ds-navigation__language:focus-visible,
+.ds-navigation__menu:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-focus-ring);
+  outline-offset: calc(-1 * var(--border-width-thick));
+  box-shadow: 0 0 0 var(--spacing) var(--color-focus-ring-gap);
+}

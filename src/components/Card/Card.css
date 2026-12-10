@@ -1,0 +1,156 @@
+/* Card — Figma node 238:2550 (variant cardType = "Default Card"), 303×387. */
+/* 시맨틱/레이아웃 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+/* Figma 원본에 루트 배경·테두리·그림자·패딩이 없으므로 스타터의 해당 선언은 제거했다. */
+/* 303px와 287px는 Figma가 잰 값이고 4px 배수가 아니므로, 값을 바꾸지 않도록 --spacing의 */
+/* 정확한 배수(75.75, 71.75)로 쓴다. 아이콘 크기는 SVG width/height 속성으로 준다. */
+.ds-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--spacing) * 75.75);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+/* 스타터부터 있던 링. Figma에 포커스 표본이 없어 바꾸지 않고 그대로 둔다. */
+.ds-card:focus-visible {
+  outline: var(--border-width-thick) solid var(--color-primary);
+  outline-offset: var(--border-width-thick);
+}
+
+.ds-card__media {
+  position: relative;
+  height: calc(var(--spacing) * 71.75);
+  border-radius: var(--radius-lg);
+  background: var(--color-media-placeholder);
+  overflow: hidden;
+}
+
+.ds-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-card__save {
+  position: absolute;
+  top: calc(var(--spacing) * 4);
+  right: calc(var(--spacing) * 4);
+  display: block;
+}
+
+.ds-card__save-icon {
+  display: block;
+}
+
+.ds-card__save-icon path {
+  fill: var(--color-icon-on-media-scrim);
+  fill-opacity: 0.3;
+  stroke: var(--color-on-media);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ds-card__dots {
+  position: absolute;
+  bottom: calc(var(--spacing) * 2);
+  left: 50%;
+  display: block;
+  transform: translateX(-50%);
+}
+
+.ds-card__dots-icon {
+  display: block;
+}
+
+.ds-card__dots-icon circle {
+  fill: var(--color-indicator-inactive);
+}
+
+.ds-card__dots-icon .ds-card__dot-active {
+  fill: var(--color-on-media);
+}
+
+.ds-card__body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: calc(var(--spacing) * 4);
+}
+
+.ds-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  min-width: 0;
+}
+
+.ds-card__title,
+.ds-card__subtitle,
+.ds-card__dates,
+.ds-card__price,
+.ds-card__rating-value {
+  margin: 0;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.ds-card__title,
+.ds-card__price-amount {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+  color: var(--color-text);
+}
+
+.ds-card__subtitle,
+.ds-card__dates,
+.ds-card__price,
+.ds-card__price-unit,
+.ds-card__rating-value {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+}
+
+.ds-card__subtitle,
+.ds-card__dates {
+  color: var(--color-text-tertiary);
+}
+
+.ds-card__rating {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing);
+}
+
+.ds-card__rating-star {
+  position: relative;
+  display: block;
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+/* Figma가 준 16px 박스 안쪽 여백을 그대로 쓴다: 13.9913×13.3556 이 정확히 재현된다. */
+.ds-card__rating-star-icon {
+  position: absolute;
+  inset: 4.19% 6.28% 12.34% 6.28%;
+}
+
+.ds-card__rating-star-icon path {
+  fill: var(--color-text);
+}
+
+.ds-card__rating-value,
+.ds-card__price {
+  color: var(--color-text);
+}
+
+.ds-card__price {
+  margin-top: calc(var(--spacing) * 2);
+}

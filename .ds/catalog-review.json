@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "components": {
+    "Card": {
+      "reviewVersion": 2,
+      "reviewer": "Ace Navarro",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/FNAQobisu71Q9FhrJ1kVnu/26121548D?node-id=238-2550"
+      },
+      "scope": [
+        {
+          "props": {},
+          "states": [
+            "default",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: Default, RequiredPropsOnly; appearance:true, keyboard:true, api:false; Card is inert with no interactive controls; visual layout matches Figma",
+      "reviewedAt": "2026-12-10T13:48:28.955Z",
+      "note": "Card is inert with no interactive controls; visual layout matches Figma",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        },
+        {
+          "id": "api",
+          "passed": false
+        }
+      ],
+      "examples": [
+        {
+          "story": "Default",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "RequiredPropsOnly",
+          "file": "src\\components\\Card\\Card.stories.tsx",
+          "props": {}
+        }
+      ],
+      "behavior": {
+        "decision": "rejected",
+        "codeHash": "ef6d57c851fb8fa9a6f78865a19ab7619a1e2ef8ddd816866a2ec1dd76ee85b9",
+        "cssHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+      },
+      "visual": {
+        "decision": "rejected",
+        "tokensHash": "c5f268971b6e4dca5efd0df08f30cf40389fae99d9d0dc58d665c4ae193f34ff"
+      }
+    },
+    "Button": {
+      "reviewVersion": 2,
+      "reviewer": "Ace Navarro",
+      "source": {
+        "kind": "figma",
+        "ref": "https://www.figma.com/design/FNAQobisu71Q9FhrJ1kVnu/26121548D?node-id=238-2153"
+      },
+      "scope": [
+        {
+          "props": {},
+          "states": [
+            "default",
+            "hover",
+            "active",
+            "focus"
+          ]
+        }
+      ],
+      "evidenceId": "Storybook: Primary, Secondary, Outline, Tertiary, HasIcon, Matrix, PrimaryFullWidth, PrimarySmall, Focus, Disabled, Loading, LoadingSmall; appearance:true, pointer:true, keyboard:true, api:false; Secondary hover color does not match Figma blue",
+      "reviewedAt": "2026-12-10T14:56:52.309Z",
+      "note": "Secondary hover color does not match Figma blue",
+      "checklist": [
+        {
+          "id": "appearance",
+          "passed": true
+        },
+        {
+          "id": "pointer",
+          "passed": true
+        },
+        {
+          "id": "keyboard",
+          "passed": true
+        },
+        {
+          "id": "api",
+          "passed": false
+        }
+      ],
+      "examples": [
+        {
+          "story": "Primary",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "Secondary",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "Outline",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "Tertiary",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "HasIcon",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "Matrix",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "PrimaryFullWidth",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "PrimarySmall",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "Focus",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "Disabled",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "Loading",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        },
+        {
+          "story": "LoadingSmall",
+          "file": "src\\components\\Button\\Button.stories.tsx",
+          "props": {}
+        }
+      ],
+      "behavior": {
+        "decision": "rejected",
+        "codeHash": "f4adbcecdd0616b2012ca44e42f199060984dcbd8287308dfec7edb294c1fd5b",
+        "cssHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "dependencyHash": "46420e41e0ef48b3a83d591c9b1237dea688ebde6250f08e1207346f503425de"
+      },
+      "visual": {
+        "decision": "rejected",
+        "tokensHash": "6be767336b7304bd61b849b73f5314486cbfa24286778cff658dcfab25f1c3bc"
+      }
+    }
+  }
+}
