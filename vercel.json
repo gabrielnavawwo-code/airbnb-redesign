@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pnpm web:build",
-  "outputDirectory": "dist",
+  "buildCommand": "pnpm build-storybook",
+  "outputDirectory": "storybook-static",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
