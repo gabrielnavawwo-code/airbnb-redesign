@@ -1,7 +1,26 @@
 {
-  "schema_version": 1,
-  "entry": null,
-  "title": null,
+  "schema_version": 2,
+  "title": "Airbnb",
   "locale": "en",
-  "routes": []
+  "routes": ["/", "/listing-detail", "/booking"],
+  "pages": [
+    {
+      "name": "Home",
+      "path": "/",
+      "title": "Airbnb — Browse Stays",
+      "entry": "my-website/pages/HomePage.tsx"
+    },
+    {
+      "name": "ListingDetail",
+      "path": "/listing-detail",
+      "title": "Modern Hanok Loft in Bukchon — Airbnb",
+      "entry": "my-website/pages/ListingDetailPage.tsx"
+    },
+    {
+      "name": "Booking",
+      "path": "/booking",
+      "title": "Confirm and pay — Airbnb",
+      "entry": "my-website/pages/BookingPage.tsx"
+    }
+  ]
 }
